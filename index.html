@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <div class="logo-container">
+            <img src="logo.jpg" alt="The Sun Technologies Logo" class="main-logo">
+        </div>
+        <div class="header">
+            <div class="header-subtitle">Educational Insights</div>
+            <h1>Course Registration</h1>
+        </div>
+
+        <div class="content-grid">
+            <section class="card-panel">
+                <h2>Registration Form</h2>
+                <p class="card-subtitle">Select your courses or describe your educational needs below.</p>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="student-name">Full Name</label>
+                        <input type="text" id="student-name" name="student-name" placeholder="E.g. Jane Smith" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-email">Email Address</label>
+                        <input type="email" id="student-email" name="student-email" placeholder="jane@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course-selection">Focusing On</label>
+                        <select id="course-selection" name="course-selection" required>
+                            <option value="" disabled selected>Select a topic...</option>
+                            <option value="Advanced Web Development">Advanced Web Development</option>
+                            <option value="Data Science 101">Data Science 101</option>
+                            <option value="UX/UI Design Principles">UX/UI Design Principles</option>
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="Cloud Computing">Cloud Computing</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Register Course</button>
+                </form>
+                <div id="form-message" class="message hidden"></div>
+            </section>
+
+            <section class="card-panel">
+                <h2>Your Registrations</h2>
+                <p class="card-subtitle">A list of courses you are currently enrolled in.</p>
+                
+                <div id="records-container" class="records-container">
+                    <!-- Records will be injected here via JS -->
+                </div>
+                
+                <div id="empty-state" class="empty-state">
+                    <p>No courses registered yet.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

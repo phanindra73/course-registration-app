@@ -1,0 +1,327 @@
+:root {
+    /* Color Palette inspired by the image */
+    --bg-color: #C5CAFA; /* Soft lavender background */
+    --panel-bg: #FFFFFF;
+    --text-primary: #1C1C1E; /* Deep charcoal for headings */
+    --text-secondary: #5C5C6A; /* Softer text */
+    --text-accent: #A2A2CA; /* Light purple for subtitles/labels */
+    --accent-primary: #94A3E8; /* Soft purple for buttons */
+    --accent-hover: #8092DE;
+    --input-bg: #F4F4F9;
+    --border-color: #E2E2F0;
+    --panel-border: #D1D1F0; /* Soft border for cards */
+    --error-color: #FF6B6B;
+    --success-color: #4CAF50;
+    
+    /* Typography */
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(145deg, #CFD4FB 0%, #BCC3F8 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    z-index: 1;
+}
+
+/* Logo Styling */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.main-logo {
+    max-width: 100%;
+    height: auto;
+    max-height: 60px; /* Reasonable height for a horizontal logo */
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.header-subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+/* Grid Layout */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 800px) {
+    .content-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Card Panels */
+.card-panel {
+    background: var(--panel-bg);
+    border-radius: 32px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    border: 2px solid var(--panel-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.06);
+}
+
+.card-panel h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.card-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input, select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input::placeholder {
+    color: #A0A0B0;
+}
+
+input:focus, select:focus {
+    background: #FFFFFF;
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(148, 163, 232, 0.15);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A2A2CA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    background-size: 1em;
+}
+
+/* Button */
+.submit-btn {
+    width: 100%;
+    padding: 1.1rem;
+    margin-top: 1rem;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    border-radius: 30px; /* Pill shape */
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(148, 163, 232, 0.3);
+}
+
+.submit-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(148, 163, 232, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Messages */
+.message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.message.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.message.success {
+    background-color: #E8F5E9;
+    color: var(--success-color);
+}
+
+.message.error {
+    background-color: #FFEBEE;
+    color: var(--error-color);
+}
+
+/* Pill Tags for Display */
+.course-tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #F0F2FA;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+/* Records List (Replacing traditional table with soft cards) */
+.records-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.record-item {
+    background: var(--input-bg);
+    padding: 1.5rem;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+
+.record-item:hover {
+    background: #EAEBF5;
+}
+
+.record-info h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+}
+
+.record-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.record-course {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background: #FFFFFF;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: none;
+    color: var(--text-accent);
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    color: var(--error-color);
+    background: #FFEBEB;
+}
+
+.delete-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    background: #F4F4F9;
+    padding: 1rem;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* Animation */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.new-item {
+    animation: slideUp 0.4s ease forwards;
+}
